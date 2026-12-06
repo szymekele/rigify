@@ -26,7 +26,7 @@ The application is structured around modular UI views and component bundles that
 
 ## Development Approach
 
-Rigify was built using a **vibe coding** workflow—iteratively designing, generating, and refining the codebase through AI-assisted prompting, rapid prototyping, and conversational iteration rather than traditional manual line-by-line authoring.
+Rigify was built using a **vibe coding** workflow-iteratively designing, generating, and refining the codebase through AI-assisted prompting, rapid prototyping, and conversational iteration rather than traditional manual line-by-line authoring.
 
 - **Rapid Iteration**: UI components, filtering logic, compatibility checks, and styling were prototyped and adjusted through fast prompt-driven feedback loops.
 - **Human-in-the-Loop Verification**: Architecture decisions, feature scope, repository organization, and deployment pipelines were guided, tested, and verified manually across local builds and production previews.
@@ -60,7 +60,7 @@ Based on the project structure and compiled application bundles, the interface i
 - **Frontend Framework**: React (`react`, `react-dom`)
 - **Build and Bundling**: Vite with Rolldown bundling pipeline (`vite`, `rolldown`)
 - **Static Analysis and Linting**: Oxlint configured via `.oxlintrc.json`
-- **Styles and Visual Assets**: Bundled stylesheet output alongside `bootstrap-icons`, `icons.svg`, `favicon.svg`, and `logo.png`
+- **Styles and Visual Assets**: Bundled stylesheet output alongside `bootstrap-icons` and `logo.png`
 - **Hosting and CI/CD**: Vercel (`https://tryrigify.vercel.app`) connected to GitHub (`https://github.com/szymekele/rigify`)
 
 ## Repository Structure

@@ -2,16 +2,20 @@
 
 Rigify is a web application built with React for assembling custom PC configurations, filtering hardware components, validating compatibility, and comparing prices across selected parts.
 
+**Live Application:** [https://tryrigify.vercel.app](https://tryrigify.vercel.app)
+
 ## Table of Contents
 
-- [Overview](#overview)
-- [Architecture and Modules](#architecture-and-modules)
-- [Core Functionality](#core-functionality)
-- [Tech Stack and Tooling](#tech-stack-and-tooling)
-- [Repository Structure](#repository-structure)
-- [Getting Started](#getting-started)
-- [Development Workflow](#development-workflow)
-- [Repository Maintenance](#repository-maintenance)
+* [Overview](#overview)
+* [Live Deployment](#live-deployment)
+* [Architecture and Modules](#architecture-and-modules)
+* [Core Functionality](#core-functionality)
+* [Tech Stack and Tooling](#tech-stack-and-tooling)
+* [Repository Structure](#repository-structure)
+* [Getting Started](#getting-started)
+* [Development Workflow](#development-workflow)
+* [Deployment](#deployment)
+* [Repository Maintenance](#repository-maintenance)
 
 ## Overview
 
@@ -19,30 +23,37 @@ Rigify provides an interactive browser-based workflow for planning and reviewing
 
 The application is structured around modular UI views and component bundles that separate hardware discovery, side-by-side comparison, modal inspection, and build-level aggregation.
 
+## Live Deployment
+
+The production instance of Rigify is hosted on Vercel and accessible at:
+
+* **Production URL:** `https://tryrigify.vercel.app`
+* **Source Repository:** `https://github.com/szymekele/rigify`
+
 ## Architecture and Modules
 
 Based on the project structure and compiled application bundles, the interface is organized around several functional areas:
 
-- **Filter Controls (`FilterBar`)**: Provides interactive filtering to narrow down hardware components by relevant attributes and constraints.
-- **Component Listing (`PartList`)**: Displays selectable hardware items in a structured list for browsing and configuration assembly.
-- **Comparison Views (`CompareSections`)**: Enables side-by-side evaluation across configuration sections or component choices.
-- **Detail Inspection (`PartModal`)**: Presents focused details for individual hardware entries inside a modal dialog without leaving the main configuration flow.
-- **Build Summary (`BuildSummary`)**: Aggregates the selected components and overall configuration state into a summary view.
+* **Filter Controls (`FilterBar`)**: Provides interactive filtering to narrow down hardware components by relevant attributes and constraints.
+* **Component Listing (`PartList`)**: Displays selectable hardware items in a structured list for browsing and configuration assembly.
+* **Comparison Views (`CompareSections`)**: Enables side-by-side evaluation across configuration sections or component choices.
+* **Detail Inspection (`PartModal`)**: Presents focused details for individual hardware entries inside a modal dialog without leaving the main configuration flow.
+* **Build Summary (`BuildSummary`)**: Aggregates the selected components and overall configuration state into a summary view.
 
 ## Core Functionality
 
-- **Hardware Filtering**: Filter available parts dynamically to isolate components matching specific build requirements.
-- **Compatibility Verification**: Validate component relationships and configuration constraints to catch mismatches early in the planning process.
-- **Price Comparison**: Compare pricing across hardware options and build configurations to evaluate cost trade-offs.
-- **Configuration Review**: Inspect individual component specifications in modals and review the complete build in a dedicated summary view.
+* **Hardware Filtering**: Filter available parts dynamically to isolate components matching specific build requirements.
+* **Compatibility Verification**: Validate component relationships and configuration constraints to catch mismatches early in the planning process.
+* **Price Comparison**: Compare pricing across hardware options and build configurations to evaluate cost trade-offs.
+* **Configuration Review**: Inspect individual component specifications in modals and review the complete build in a dedicated summary view.
 
 ## Tech Stack and Tooling
 
-- **Frontend Framework**: React (`react`, `react-dom`)
-- **Build and Bundling**: Vite with Rolldown bundling pipeline (`vite`, `rolldown`)
-- **Static Analysis and Linting**: Oxlint configured via `.oxlintrc.json`
-- **Styles and Visual Assets**: Bundled stylesheet output alongside `bootstrap-icons`, `icons.svg`, `favicon.svg`, and `logo.png`
-- **Version Control**: Git repository hosted at `https://github.com/szymekele/rigify`
+* **Frontend Framework**: React (`react`, `react-dom`)
+* **Build and Bundling**: Vite with Rolldown bundling pipeline (`vite`, `rolldown`)
+* **Static Analysis and Linting**: Oxlint configured via `.oxlintrc.json`
+* **Styles and Visual Assets**: Bundled stylesheet output alongside `bootstrap-icons`, `icons.svg`, `favicon.svg`, and `logo.png`
+* **Hosting and CI/CD**: Vercel (`https://tryrigify.vercel.app`) connected to GitHub (`https://github.com/szymekele/rigify`)
 
 ## Repository Structure
 
@@ -75,8 +86,8 @@ rigify/
 
 Before setting up the project locally, make sure you have the following installed:
 
-- **Node.js** (LTS version recommended) and **npm**
-- **Git** for cloning and managing changes against the repository
+* **Node.js** (LTS version recommended) and **npm**
+* **Git** for cloning and managing changes against the repository
 
 ### Installation
 
@@ -131,8 +142,18 @@ Run Oxlint against the codebase using the repository configuration in `.oxlintrc
 npx oxlint
 ```
 
+## Deployment
+
+Rigify uses continuous deployment via Vercel linked to the `main` branch of the GitHub repository:
+
+* **Build Command:** `npm run build`
+* **Output Directory:** `dist`
+* **Production Domain:** `https://tryrigify.vercel.app`
+
+Every push to `main` triggers an automated production build and updates `https://tryrigify.vercel.app`. Feature branches and pull requests generate isolated preview deployments before merging.
+
 ## Repository Maintenance
 
-- **Ignored Artifacts**: Keep generated build outputs (`dist/`), dependency directories (`node_modules/`), and environment files (`.env`, `.env.local`) listed in `.gitignore` so local build artifacts do not clutter version control.
-- **Dependency Consistency**: Update `package.json` and the lockfile together whenever dependencies are added, removed, or upgraded, and verify both linting and production builds before pushing changes.
-- **Branching and Commits**: Work on focused branches or clear, descriptive commits so changes to filtering, compatibility logic, price comparison, and UI components remain easy to audit.
+* **Ignored Artifacts**: Keep generated build outputs (`dist/`), dependency directories (`node_modules/`), and environment files (`.env`, `.env.local`) listed in `.gitignore` so local build artifacts do not clutter version control.
+* **Dependency Consistency**: Update `package.json` and the lockfile together whenever dependencies are added, removed, or upgraded, and verify both linting and production builds before pushing changes.
+* **Branching and Commits**: Work on focused branches or clear, descriptive commits so changes to filtering, compatibility logic, price comparison, and UI components remain easy to audit.
